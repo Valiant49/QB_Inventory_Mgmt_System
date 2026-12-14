@@ -10,26 +10,17 @@
 }
 
 :root {
-    /* 
-    Primary Colors 
-    */
+    /* Primary Colors */
     --bg-brand: #640D14;
     --bg-brand-alt: #800E13;
     --bg-brand-accent: #BC8034;
 
-    /* 
-    Neutrals 
-    */
-    --bg-canvas: #FAF8F5;
-    /* for all backgrounds */
-    --bg-surface: #FFFFFF;
-    /* for forms, tables, cards, and other surfaces */
-    --bg-border: #e2e8f0;
-    /* for any lines, borders, separators */
+    /* Neutrals */
+    --bg-canvas: #FAF8F5;   /* for all backgrounds */
+    --bg-surface: #FFFFFF;  /* for forms, tables, cards, and other surfaces */
+    --bg-border: #e2e8f0;   /* for any lines, borders, separators */
 
-    /* 
-    Shadows 
-    */
+    /* Shadows */
     --shadow-color: 220 3% 15%;
     --shadow-strength: 1%;
 
@@ -68,7 +59,7 @@
     --text-sm: 14px;
     --text-base: 16px;      /* use as the default general text*/
     --text-lg: 20px;
-    --text-xl: 24px;        /* use for */
+    --text-xl: 24px;        
     --text-2xl: 32px;
 
     /* all-rounder font*/
