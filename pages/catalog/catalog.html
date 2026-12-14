@@ -1,27 +1,27 @@
-<!doctype html>
+<!-- <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Product Catalog | Queen's Burger</title>
 
-    <!-- Font Awesome -->
+    
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
 
-    <!-- Shared Global Variables & App Shell CSS -->
+    
     <link rel="stylesheet" href="../../css/global.css" />
     <link rel="stylesheet" href="../../css/app.css" />
 
-    <!-- Page-Specific Scoped CSS -->
+    
     <link rel="stylesheet" href="../../css/catalog.css" />
   </head>
 
   <body>
     <div class="app-layout">
-      <!-- Sidebar (Approved App Shell) -->
+      
       <aside class="sidebar" id="sidebar">
         <div class="sidebar-brand">
           <h2>Inventory System</h2>
@@ -120,9 +120,9 @@
         </nav>
       </aside>
 
-      <!-- Main Area -->
+      
       <div class="main-wrapper">
-        <!-- Header (Approved App Shell) -->
+        
         <header class="header">
           <h3>Product Catalog</h3>
 
@@ -143,9 +143,9 @@
           </div>
         </header>
 
-        <!-- CATALOG PAGE CONTENT -->
+        
         <main class="main-content catalog-page">
-          <!-- SUMMARY CARDS -->
+          
           <section class="catalog-summary">
             <div class="catalog-summary-card">
               <div class="summary-heading">
@@ -175,7 +175,7 @@
             </div>
           </section>
 
-          <!-- PRODUCT CATALOG TABLE -->
+          
           <section class="catalog-section">
             <div class="catalog-toolbar">
               <input
@@ -206,7 +206,7 @@
               </div>
             </div>
 
-            <!-- PRODUCT TABLE -->
+            
             <div class="catalog-table-wrapper">
               <table class="catalog-table">
                 <thead>
@@ -480,6 +480,500 @@
           });
         });
       })();
+    </script>
+  </body>
+</html> -->
+
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Catalog | Queen's Burger</title>
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- Shared Global Variables & App Shell CSS -->
+    <link rel="stylesheet" href="../../css/global.css" />
+    <link rel="stylesheet" href="../../css/app.css" />
+
+    <!-- Page-Specific Scoped CSS -->
+    <link rel="stylesheet" href="../../css/catalog.css" />
+  </head>
+
+  <body>
+    <div class="app-layout">
+      <!-- Sidebar (Approved App Shell) -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <h2>Inventory System</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="../dashboard.html" class="nav-link">
+            <img
+              src="../../images/nav-icons/home.svg"
+              alt="home-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Dashboard</span>
+          </a>
+
+          <a href="./catalog.html" class="nav-link active">
+            <img
+              src="../../images/nav-icons/catalog.svg"
+              alt="catalog-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Catalog</span>
+          </a>
+
+          <a href="../inventory.html" class="nav-link">
+            <img
+              src="../../images/nav-icons/inventory.svg"
+              alt="inventory-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Inventory</span>
+          </a>
+
+          <a href="../stock-movement.html" class="nav-link">
+            <img
+              src="../../images/nav-icons/stock.svg"
+              alt="stocks-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Stock Management</span>
+          </a>
+
+          <a href="../branches.html" class="nav-link">
+            <img
+              src="../../images/nav-icons/warehouse.svg"
+              alt="branches-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Branches</span>
+          </a>
+
+          <a href="../reports.html" class="nav-link" style="display: none">
+            <img
+              src="../../images/nav-icons/reports.svg"
+              alt="reports-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Reports</span>
+          </a>
+
+          <a href="../suppliers.html" class="nav-link">
+            <img
+              src="../../images/nav-icons/suppliers.svg"
+              alt="suppliers-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Suppliers</span>
+          </a>
+
+          <a href="../settings.html" class="nav-link">
+            <img
+              src="../../images/nav-icons/settings.svg"
+              alt="settings-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Settings</span>
+          </a>
+
+          <a href="../index.html" class="nav-link">
+            <img
+              src="../../images/nav-icons/logout.svg"
+              alt="logout-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Logout</span>
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Main Area -->
+      <div class="main-wrapper">
+        <!-- Header (Approved App Shell) -->
+        <header class="header">
+          <h3>Product Catalog</h3>
+
+          <div class="header-user">
+            <a href="#" aria-label="Notifications">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                height="24px"
+                width="24px"
+                fill="#000000"
+              >
+                <path
+                  d="M4,19V17H6V10Q6,7.93 7.25,6.31T10.5,4.2V3.5q0-0.63 0.44-1.06T12,2t1.06,0.44T13.5,3.5V4.2q2,0.5 3.25,2.11T18,10v7h2v2H4Zm8-7.5ZM12,22q-0.82,0-1.41-0.59T10,20h4q0,0.82-0.59,1.41T12,22ZM8,17h8V10q0-1.65-1.17-2.82T12,6T9.18,7.18T8,10v7Z"
+                />
+              </svg>
+            </a>
+          </div>
+        </header>
+
+        <!-- CATALOG PAGE CONTENT -->
+        <main class="main-content catalog-page">
+          <!-- SUMMARY CARDS (Active / Inactive double as quick filters) -->
+          <section class="catalog-summary" aria-label="Catalog summary">
+            <div class="catalog-summary-card">
+              <div class="summary-heading">
+                <span>Total Products</span>
+                <span class="summary-icon" aria-hidden="true">&#9638;</span>
+              </div>
+              <h2 class="summary-value">8</h2>
+              <p class="summary-note">Products registered in the system</p>
+            </div>
+
+            <button type="button" class="catalog-summary-card catalog-summary-card--filter" data-filter="active" aria-pressed="false">
+              <span class="summary-heading">
+                <span>Active Products</span>
+                <span class="summary-icon is-success" aria-hidden="true">&#10003;</span>
+              </span>
+              <span class="summary-value is-success">6</span>
+              <span class="summary-note">Currently available products</span>
+            </button>
+
+            <button type="button" class="catalog-summary-card catalog-summary-card--filter" data-filter="inactive" aria-pressed="false">
+              <span class="summary-heading">
+                <span>Inactive Products</span>
+                <span class="summary-icon is-neutral" aria-hidden="true">&#8722;</span>
+              </span>
+              <span class="summary-value is-neutral">2</span>
+              <span class="summary-note">Currently unavailable products</span>
+            </button>
+          </section>
+
+          <!-- TOOLBAR -->
+          <section class="catalog-toolbar" aria-label="Search and filters">
+            <input
+              type="search"
+              id="catalog-search"
+              class="catalog-search"
+              placeholder="Search by product name or code..."
+              aria-label="Search products"
+            />
+
+            <div class="catalog-filters">
+              <select id="catalog-category" class="catalog-select" aria-label="Filter by category">
+                <option value="">All Categories</option>
+                <option>Meat</option>
+                <option>Bread</option>
+                <option>Vegetables</option>
+                <option>Condiments</option>
+              </select>
+
+              <select id="catalog-status" class="catalog-select" aria-label="Filter by status">
+                <option value="">All Status</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+              </select>
+
+              <a href="add product.html" class="add-product-btn">+ Add Product</a>
+            </div>
+          </section>
+
+          <p class="catalog-result-count" id="catalog-count" aria-live="polite">
+            Showing 8 of 8 products
+          </p>
+
+          <!-- PRODUCT TABLE -->
+          <section class="catalog-table-wrapper">
+            <table class="catalog-table" id="catalog-table">
+              <thead>
+                <tr>
+                    <th scope="col" aria-sort="none"><button type="button" class="catalog-sort" data-sort="name">Product Name</button></th>
+                    <th scope="col" aria-sort="none"><button type="button" class="catalog-sort" data-sort="code">Product Code</button></th>
+                    <th scope="col" aria-sort="none"><button type="button" class="catalog-sort" data-sort="category">Category</button></th>
+                    <th scope="col" aria-sort="none"><button type="button" class="catalog-sort" data-sort="supplier">Supplier</button></th>
+                    <th scope="col" class="num" aria-sort="none"><button type="button" class="catalog-sort" data-sort="price">Price</button></th>
+                    <th scope="col">Unit of Measure</th>
+                    <th scope="col" aria-sort="none"><button type="button" class="catalog-sort" data-sort="status">Status</button></th>
+                    <th scope="col">Actions</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                  <tr
+                    data-name="burger patty"
+                    data-code="PRD-001"
+                    data-category="Meat"
+                    data-supplier="Meat Supplier"
+                    data-price="85.0"
+                    data-status="active"
+                  >
+                    <td><strong>Burger Patty</strong></td>
+                    <td>PRD-001</td>
+                    <td>Meat</td>
+                    <td>Meat Supplier</td>
+                    <td class="num">&#8369;85.00</td>
+                    <td>Piece</td>
+                    <td><span class="product-status active">Active</span></td>
+                    <td>
+                      <div class="catalog-actions">
+                        <a class="edit-btn" href="edit product.html?product=PRD-001" aria-label="Edit Burger Patty">Edit</a>
+                        <a class="delete-action" href="delete product.html?product=PRD-001" aria-label="Remove Burger Patty">Remove</a>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr
+                    data-name="burger buns"
+                    data-code="PRD-002"
+                    data-category="Bread"
+                    data-supplier="Bread Supplier"
+                    data-price="12.0"
+                    data-status="active"
+                  >
+                    <td><strong>Burger Buns</strong></td>
+                    <td>PRD-002</td>
+                    <td>Bread</td>
+                    <td>Bread Supplier</td>
+                    <td class="num">&#8369;12.00</td>
+                    <td>Piece</td>
+                    <td><span class="product-status active">Active</span></td>
+                    <td>
+                      <div class="catalog-actions">
+                        <a class="edit-btn" href="edit product.html?product=PRD-002" aria-label="Edit Burger Buns">Edit</a>
+                        <a class="delete-action" href="delete product.html?product=PRD-002" aria-label="Remove Burger Buns">Remove</a>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr
+                    data-name="lettuce"
+                    data-code="PRD-003"
+                    data-category="Vegetables"
+                    data-supplier="Fresh Supplier"
+                    data-price="45.0"
+                    data-status="active"
+                  >
+                    <td><strong>Lettuce</strong></td>
+                    <td>PRD-003</td>
+                    <td>Vegetables</td>
+                    <td>Fresh Supplier</td>
+                    <td class="num">&#8369;45.00</td>
+                    <td>Bundle</td>
+                    <td><span class="product-status active">Active</span></td>
+                    <td>
+                      <div class="catalog-actions">
+                        <a class="edit-btn" href="edit product.html?product=PRD-003" aria-label="Edit Lettuce">Edit</a>
+                        <a class="delete-action" href="delete product.html?product=PRD-003" aria-label="Remove Lettuce">Remove</a>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr
+                    data-name="tomato"
+                    data-code="PRD-004"
+                    data-category="Vegetables"
+                    data-supplier="Fresh Supplier"
+                    data-price="60.0"
+                    data-status="active"
+                  >
+                    <td><strong>Tomato</strong></td>
+                    <td>PRD-004</td>
+                    <td>Vegetables</td>
+                    <td>Fresh Supplier</td>
+                    <td class="num">&#8369;60.00</td>
+                    <td>Kilogram</td>
+                    <td><span class="product-status active">Active</span></td>
+                    <td>
+                      <div class="catalog-actions">
+                        <a class="edit-btn" href="edit product.html?product=PRD-004" aria-label="Edit Tomato">Edit</a>
+                        <a class="delete-action" href="delete product.html?product=PRD-004" aria-label="Remove Tomato">Remove</a>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr
+                    data-name="onions"
+                    data-code="PRD-005"
+                    data-category="Vegetables"
+                    data-supplier="Fresh Supplier"
+                    data-price="75.0"
+                    data-status="active"
+                  >
+                    <td><strong>Onions</strong></td>
+                    <td>PRD-005</td>
+                    <td>Vegetables</td>
+                    <td>Fresh Supplier</td>
+                    <td class="num">&#8369;75.00</td>
+                    <td>Kilogram</td>
+                    <td><span class="product-status active">Active</span></td>
+                    <td>
+                      <div class="catalog-actions">
+                        <a class="edit-btn" href="edit product.html?product=PRD-005" aria-label="Edit Onions">Edit</a>
+                        <a class="delete-action" href="delete product.html?product=PRD-005" aria-label="Remove Onions">Remove</a>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr
+                    data-name="pickle"
+                    data-code="PRD-006"
+                    data-category="Vegetables"
+                    data-supplier="Fresh Supplier"
+                    data-price="95.0"
+                    data-status="inactive"
+                  >
+                    <td><strong>Pickle</strong></td>
+                    <td>PRD-006</td>
+                    <td>Vegetables</td>
+                    <td>Fresh Supplier</td>
+                    <td class="num">&#8369;95.00</td>
+                    <td>Jar</td>
+                    <td><span class="product-status inactive">Inactive</span></td>
+                    <td>
+                      <div class="catalog-actions">
+                        <a class="edit-btn" href="edit product.html?product=PRD-006" aria-label="Edit Pickle">Edit</a>
+                        <a class="delete-action" href="delete product.html?product=PRD-006" aria-label="Remove Pickle">Remove</a>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr
+                    data-name="ketchup"
+                    data-code="PRD-007"
+                    data-category="Condiments"
+                    data-supplier="Condiment Supplier"
+                    data-price="120.0"
+                    data-status="active"
+                  >
+                    <td><strong>Ketchup</strong></td>
+                    <td>PRD-007</td>
+                    <td>Condiments</td>
+                    <td>Condiment Supplier</td>
+                    <td class="num">&#8369;120.00</td>
+                    <td>Bottle</td>
+                    <td><span class="product-status active">Active</span></td>
+                    <td>
+                      <div class="catalog-actions">
+                        <a class="edit-btn" href="edit product.html?product=PRD-007" aria-label="Edit Ketchup">Edit</a>
+                        <a class="delete-action" href="delete product.html?product=PRD-007" aria-label="Remove Ketchup">Remove</a>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr
+                    data-name="mustard"
+                    data-code="PRD-008"
+                    data-category="Condiments"
+                    data-supplier="Condiment Supplier"
+                    data-price="110.0"
+                    data-status="inactive"
+                  >
+                    <td><strong>Mustard</strong></td>
+                    <td>PRD-008</td>
+                    <td>Condiments</td>
+                    <td>Condiment Supplier</td>
+                    <td class="num">&#8369;110.00</td>
+                    <td>Bottle</td>
+                    <td><span class="product-status inactive">Inactive</span></td>
+                    <td>
+                      <div class="catalog-actions">
+                        <a class="edit-btn" href="edit product.html?product=PRD-008" aria-label="Edit Mustard">Edit</a>
+                        <a class="delete-action" href="delete product.html?product=PRD-008" aria-label="Remove Mustard">Remove</a>
+                      </div>
+                    </td>
+                  </tr>
+                <tr class="catalog-empty" id="catalog-empty" hidden>
+                  <td colspan="8">No products match your search or filters.</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      /* Sidebar active state */
+      (function () {
+        const currentFile = (
+          window.location.pathname.split("/").pop() || "dashboard.html"
+        ).toLowerCase();
+        document.querySelectorAll(".sidebar-nav .nav-link").forEach((link) => {
+          const href = link.getAttribute("href") || "";
+          const targetFile = href.split("?")[0].split("/").pop().toLowerCase();
+          link.classList.toggle("active", targetFile === currentFile);
+        });
+      })();
+
+      /* Search, filter and sort */
+      (function () {
+        const table = document.getElementById("catalog-table");
+        const tbody = table.tBodies[0];
+        const rows = Array.from(tbody.querySelectorAll("tr[data-code]"));
+        const empty = document.getElementById("catalog-empty");
+        const count = document.getElementById("catalog-count");
+        const search = document.getElementById("catalog-search");
+        const category = document.getElementById("catalog-category");
+        const status = document.getElementById("catalog-status");
+        const cards = document.querySelectorAll(".catalog-summary-card--filter");
+        const sortHeaders = table.querySelectorAll("th[aria-sort]");
+        let sort = { key: null, dir: "ascending" };
+
+        function apply() {
+          const q = search.value.trim().toLowerCase();
+          let shown = 0;
+          rows.forEach((row) => {
+            const match =
+              (!q || row.dataset.name.includes(q) || row.dataset.code.toLowerCase().includes(q)) &&
+              (!category.value || row.dataset.category === category.value) &&
+              (!status.value || row.dataset.status === status.value);
+            row.hidden = !match;
+            if (match) shown++;
+          });
+          empty.hidden = shown !== 0;
+          count.textContent = `Showing ${shown} of ${rows.length} products`;
+          cards.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.filter === status.value)));
+        }
+
+        function applySort() {
+          const factor = sort.dir === "ascending" ? 1 : -1;
+          rows.sort((a, b) => {
+            const x = a.dataset[sort.key], y = b.dataset[sort.key];
+            return (sort.key === "price" ? x - y : x.localeCompare(y)) * factor;
+          });
+          rows.forEach((r) => tbody.insertBefore(r, empty));
+          sortHeaders.forEach((th) => {
+            const btn = th.querySelector("[data-sort]");
+            th.setAttribute("aria-sort", btn && btn.dataset.sort === sort.key ? sort.dir : "none");
+          });
+        }
+
+        search.addEventListener("input", apply);
+        category.addEventListener("change", apply);
+        status.addEventListener("change", apply);
+
+        cards.forEach((c) =>
+          c.addEventListener("click", () => {
+            status.value = status.value === c.dataset.filter ? "" : c.dataset.filter;
+            apply();
+          })
+        );
+
+        table.querySelectorAll("[data-sort]").forEach((btn) =>
+          btn.addEventListener("click", () => {
+            const key = btn.dataset.sort;
+            sort = { key, dir: sort.key === key && sort.dir === "ascending" ? "descending" : "ascending" };
+            applySort();
+          })
+        );
+      })();
+
     </script>
   </body>
 </html>
