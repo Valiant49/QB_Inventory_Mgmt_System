@@ -1,3 +1,338 @@
+<!-- <!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stock Management | Queen's Burger</title>
+
+    
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    
+    <link rel="stylesheet" href="../css/global.css" />
+    <link rel="stylesheet" href="../css/app.css" />
+
+    
+    <link rel="stylesheet" href="../css/stock-movement.css" />
+  </head>
+
+  <body>
+    <div class="app-layout">
+      
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <h2>Inventory System</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="nav-link">
+            <img
+              src="../images/nav-icons/home.svg"
+              alt="home-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Dashboard</span>
+          </a>
+
+          <a href="catalog/catalog.html" class="nav-link">
+            <img
+              src="../images/nav-icons/catalog.svg"
+              alt="catalog-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Catalog</span>
+          </a>
+
+          <a href="inventory.html" class="nav-link">
+            <img
+              src="../images/nav-icons/inventory.svg"
+              alt="inventory-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Inventory</span>
+          </a>
+
+          <a href="stock-movement.html" class="nav-link active">
+            <img
+              src="../images/nav-icons/stock.svg"
+              alt="stocks-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Stock Management</span>
+          </a>
+
+          <a href="branches.html" class="nav-link">
+            <img
+              src="../images/nav-icons/warehouse.svg"
+              alt="branches-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Branches</span>
+          </a>
+
+          <a href="reports.html" class="nav-link" style="display: none">
+            <img
+              src="../images/nav-icons/reports.svg"
+              alt="reports-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Reports</span>
+          </a>
+
+          <a href="suppliers.html" class="nav-link">
+            <img
+              src="../images/nav-icons/suppliers.svg"
+              alt="suppliers-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Suppliers</span>
+          </a>
+
+          <a href="settings.html" class="nav-link">
+            <img
+              src="../images/nav-icons/settings.svg"
+              alt="settings-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Settings</span>
+          </a>
+
+          <a href="../index.html" class="nav-link">
+            <img
+              src="../images/nav-icons/logout.svg"
+              alt="logout-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Logout</span>
+          </a>
+        </nav>
+      </aside>
+
+      
+      <div class="main-wrapper">
+        
+        <header class="header">
+          <h3>Stock Management</h3>
+
+          <div class="header-user">
+            <a href="#" aria-label="Notifications">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                height="24px"
+                width="24px"
+                fill="#000000"
+              >
+                <path
+                  d="M4,19V17H6V10Q6,7.93 7.25,6.31T10.5,4.2V3.5q0-0.63 0.44-1.06T12,2t1.06,0.44T13.5,3.5V4.2q2,0.5 3.25,2.11T18,10v7h2v2H4Zm8-7.5ZM12,22q-0.82,0-1.41-0.59T10,20h4q0,0.82-0.59,1.41T12,22ZM8,17h8V10q0-1.65-1.17-2.82T12,6T9.18,7.18T8,10v7Z"
+                />
+              </svg>
+            </a>
+          </div>
+        </header>
+
+        
+        <main class="main-content stock-movement-page">
+          
+          <section class="sm-cards">
+            <div class="sm-card">
+              <div class="sm-icon sm-icon--brand">
+                <i class="fa-solid fa-cube"></i>
+              </div>
+              <h3>Total Products</h3>
+              <h2>7</h2>
+              <p>Active Menu Items</p>
+            </div>
+
+            <div class="sm-card sm-card--green">
+              <div class="sm-icon sm-icon--green">
+                <i class="fa-solid fa-square-check"></i>
+              </div>
+              <h3>In Stock</h3>
+              <h2>5</h2>
+              <p>Branches with stocks</p>
+            </div>
+
+            <div class="sm-card sm-card--yellow">
+              <div class="sm-icon sm-icon--yellow">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+              </div>
+              <h3>Low Stock</h3>
+              <h2>1</h2>
+              <p>Branches that need attention</p>
+            </div>
+
+            <div class="sm-card sm-card--red">
+              <div class="sm-icon sm-icon--red">
+                <i class="fa-solid fa-circle-xmark"></i>
+              </div>
+              <h3>Out of Stock</h3>
+              <h2>1</h2>
+              <p>Branch/es out of stock</p>
+            </div>
+          </section>
+
+          
+          <section class="sm-graph-section">
+            <div class="sm-graph-placeholder">
+              <img src="../images/chart.png" alt="Stock Movement Chart" />
+            </div>
+          </section>
+
+          
+          <div class="sm-export-container">
+            <button type="button" class="sm-export-btn">
+              <i class="fa-solid fa-download"></i>
+              Export Report
+            </button>
+          </div>
+
+          
+          <section class="sm-table-container">
+            <div class="sm-table-top">
+              <h2>Recent Stock Movements</h2>
+
+              <div class="sm-controls">
+                <div class="sm-search">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <input
+                    type="text"
+                    id="stockSearchInput"
+                    placeholder="Search Products..."
+                  />
+                </div>
+
+                <select
+                  id="stockCategoryFilter"
+                  aria-label="Filter by category"
+                >
+                  <option value="all">All Categories</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="sm-table-responsive">
+              <table class="sm-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Product</th>
+                    <th>Movement Type</th>
+                    <th>Quantity</th>
+                    <th>Status</th>
+                    <th>Stock Level</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>September 19, 2026</td>
+                    <td>🍔 Burger Buns</td>
+                    <td><span class="sm-badge sm-badge--in">IN</span></td>
+                    <td class="sm-qty--plus">+50pcs</td>
+                    <td>
+                      <span class="sm-status sm-status--complete"
+                        >Completed</span
+                      >
+                    </td>
+                    <td>180/200</td>
+                  </tr>
+                  <tr>
+                    <td>September 20, 2026</td>
+                    <td>🥩 Beef Patty</td>
+                    <td><span class="sm-badge sm-badge--in">IN</span></td>
+                    <td class="sm-qty--plus">+30pcs</td>
+                    <td>
+                      <span class="sm-status sm-status--complete"
+                        >Completed</span
+                      >
+                    </td>
+                    <td>110/150</td>
+                  </tr>
+                  <tr>
+                    <td>September 21, 2026</td>
+                    <td>🧀 Cheese Slices</td>
+                    <td><span class="sm-badge sm-badge--out">OUT</span></td>
+                    <td class="sm-qty--minus">-20pcs</td>
+                    <td>
+                      <span class="sm-status sm-status--complete"
+                        >Completed</span
+                      >
+                    </td>
+                    <td>90/150</td>
+                  </tr>
+                  <tr>
+                    <td>September 22, 2026</td>
+                    <td>🥬 Lettuce</td>
+                    <td><span class="sm-badge sm-badge--in">IN</span></td>
+                    <td class="sm-qty--plus">+30pcs</td>
+                    <td>
+                      <span class="sm-status sm-status--complete"
+                        >Completed</span
+                      >
+                    </td>
+                    <td>80/100</td>
+                  </tr>
+                  <tr>
+                    <td>September 23, 2026</td>
+                    <td>🍟 Fries</td>
+                    <td><span class="sm-badge sm-badge--out">OUT</span></td>
+                    <td class="sm-qty--minus">-20pcs</td>
+                    <td>
+                      <span class="sm-status sm-status--complete"
+                        >Completed</span
+                      >
+                    </td>
+                    <td>50/100</td>
+                  </tr>
+                  <tr>
+                    <td>September 24, 2026</td>
+                    <td>🧴 Cooking Oil</td>
+                    <td>
+                      <span class="sm-badge sm-badge--low">LOW STOCK</span>
+                    </td>
+                    <td class="sm-qty--danger">-50 Liter</td>
+                    <td>
+                      <span class="sm-status sm-status--bad">Completed</span>
+                    </td>
+                    <td>8/40</td>
+                  </tr>
+                  <tr>
+                    <td>September 25, 2026</td>
+                    <td>🥤 Drinks</td>
+                    <td><span class="sm-badge sm-badge--out">OUT</span></td>
+                    <td class="sm-qty--minus">-20pcs</td>
+                    <td>
+                      <span class="sm-status sm-status--complete"
+                        >Completed</span
+                      >
+                    </td>
+                    <td>60/100</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    
+  </body>
+</html> -->
+
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -143,191 +478,356 @@
           </div>
         </header>
 
-        <!-- Page Content (Scoped to .stock-movement-page) -->
+        <!-- STOCK MANAGEMENT PAGE CONTENT -->
         <main class="main-content stock-movement-page">
-          <!-- KPI Summary Cards -->
-          <section class="sm-cards">
+          <!-- SUMMARY CARDS (In / Out / Adjustment double as quick filters) -->
+          <section class="sm-cards" aria-label="Movement summary">
             <div class="sm-card">
-              <div class="sm-icon sm-icon--brand">
-                <i class="fa-solid fa-cube"></i>
+              <div class="sm-card-heading">
+                <span>Total Movements</span>
+                <span class="sm-icon" aria-hidden="true">&#8645;</span>
               </div>
-              <h3>Total Products</h3>
-              <h2>7</h2>
-              <p>Active Menu Items</p>
+              <h2 class="sm-card-value">9</h2>
+              <p class="sm-card-note">Logged in this period</p>
             </div>
 
-            <div class="sm-card sm-card--green">
-              <div class="sm-icon sm-icon--green">
-                <i class="fa-solid fa-square-check"></i>
-              </div>
-              <h3>In Stock</h3>
-              <h2>5</h2>
-              <p>Branches with stocks</p>
-            </div>
-
-            <div class="sm-card sm-card--yellow">
-              <div class="sm-icon sm-icon--yellow">
-                <i class="fa-solid fa-triangle-exclamation"></i>
-              </div>
-              <h3>Low Stock</h3>
-              <h2>1</h2>
-              <p>Branches that need attention</p>
-            </div>
-
-            <div class="sm-card sm-card--red">
-              <div class="sm-icon sm-icon--red">
-                <i class="fa-solid fa-circle-xmark"></i>
-              </div>
-              <h3>Out of Stock</h3>
-              <h2>1</h2>
-              <p>Branch/es out of stock</p>
-            </div>
-          </section>
-
-          <!-- Chart / Graph Section -->
-          <section class="sm-graph-section">
-            <div class="sm-graph-placeholder">
-              <img src="../images/chart.png" alt="Stock Movement Chart" />
-            </div>
-          </section>
-
-          <!-- Export Action -->
-          <div class="sm-export-container">
-            <button type="button" class="sm-export-btn">
-              <i class="fa-solid fa-download"></i>
-              Export Report
+            <button type="button" class="sm-card sm-card--filter" data-filter="in" aria-pressed="false">
+              <span class="sm-card-heading">
+                <span>Stock In</span>
+                <span class="sm-icon is-success" aria-hidden="true">&#8595;</span>
+              </span>
+              <span class="sm-card-value is-success">3</span>
+              <span class="sm-card-note">Deliveries and restocks</span>
             </button>
-          </div>
 
-          <!-- Recent Stock Movements Table -->
-          <section class="sm-table-container">
-            <div class="sm-table-top">
-              <h2>Recent Stock Movements</h2>
+            <button type="button" class="sm-card sm-card--filter" data-filter="out" aria-pressed="false">
+              <span class="sm-card-heading">
+                <span>Stock Out</span>
+                <span class="sm-icon is-brand" aria-hidden="true">&#8593;</span>
+              </span>
+              <span class="sm-card-value is-brand">5</span>
+              <span class="sm-card-note">Usage and issued stock</span>
+            </button>
 
-              <div class="sm-controls">
-                <div class="sm-search">
-                  <i class="fa-solid fa-magnifying-glass"></i>
-                  <input
-                    type="text"
-                    id="stockSearchInput"
-                    placeholder="Search Products..."
-                  />
-                </div>
+            <button type="button" class="sm-card sm-card--filter" data-filter="adjustment" aria-pressed="false">
+              <span class="sm-card-heading">
+                <span>Adjustments</span>
+                <span class="sm-icon is-info" aria-hidden="true">&#177;</span>
+              </span>
+              <span class="sm-card-value is-info">1</span>
+              <span class="sm-card-note">Counts and corrections</span>
+            </button>
+          </section>
 
-                <select
-                  id="stockCategoryFilter"
-                  aria-label="Filter by category"
-                >
-                  <option value="all">All Categories</option>
-                </select>
-              </div>
+          <!-- CHART -->
+          <section class="sm-graph-section">
+            <h2>Stock Movement Trend</h2>
+            <img src="../images/chart.png" alt="Stock Movement Chart" />
+          </section>
+
+          <!-- TOOLBAR -->
+          <section class="sm-toolbar" aria-label="Search and filters">
+            <input
+              type="search"
+              id="sm-search"
+              class="sm-search"
+              placeholder="Search by product name or code..."
+              aria-label="Search stock movements"
+            />
+
+            <div class="sm-filters">
+              <select id="sm-category" class="sm-select" aria-label="Filter by category">
+                <option value="">All Categories</option>
+                <option>Meat</option>
+                <option>Bread</option>
+                <option>Vegetables</option>
+                <option>Condiments</option>
+              </select>
+
+              <select id="sm-type" class="sm-select" aria-label="Filter by movement type">
+                <option value="">All Movements</option>
+                <option value="in">Stock In</option>
+                <option value="out">Stock Out</option>
+                <option value="adjustment">Adjustment</option>
+              </select>
+
+              <button type="button" class="sm-export-btn">
+                <i class="fa-solid fa-download" aria-hidden="true"></i>
+                Export Report
+              </button>
             </div>
+          </section>
 
-            <div class="sm-table-responsive">
-              <table class="sm-table">
-                <thead>
-                  <tr>
-                    <th>Date</th>
-                    <th>Product</th>
-                    <th>Movement Type</th>
-                    <th>Quantity</th>
-                    <th>Status</th>
-                    <th>Stock Level</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>September 19, 2026</td>
-                    <td>🍔 Burger Buns</td>
-                    <td><span class="sm-badge sm-badge--in">IN</span></td>
-                    <td class="sm-qty--plus">+50pcs</td>
+          <p class="sm-result-count" id="sm-count" aria-live="polite">
+            Showing 9 of 9 movements
+          </p>
+
+          <!-- RECENT STOCK MOVEMENTS -->
+          <section class="sm-table-wrapper">
+            <table class="sm-table" id="sm-table">
+              <thead>
+                <tr>
+                    <th scope="col" aria-sort="none"><button type="button" class="sm-sort" data-sort="date">Date</button></th>
+                    <th scope="col" aria-sort="none"><button type="button" class="sm-sort" data-sort="name">Product</button></th>
+                    <th scope="col" aria-sort="none"><button type="button" class="sm-sort" data-sort="type">Movement</button></th>
+                    <th scope="col" class="num">Quantity</th>
+                    <th scope="col">Stock Level After</th>
+                    <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                  <tr data-date="2026-12-13" data-name="onions" data-code="PRD-005" data-category="Vegetables" data-type="out">
+                    <td class="sm-date">Dec 13, 2026</td>
                     <td>
-                      <span class="sm-status sm-status--complete"
-                        >Completed</span
-                      >
+                      <span class="sm-product">Onions</span>
+                      <span class="sm-subtext">PRD-005</span>
                     </td>
-                    <td>180/200</td>
-                  </tr>
-                  <tr>
-                    <td>September 20, 2026</td>
-                    <td>🥩 Beef Patty</td>
-                    <td><span class="sm-badge sm-badge--in">IN</span></td>
-                    <td class="sm-qty--plus">+30pcs</td>
-                    <td>
-                      <span class="sm-status sm-status--complete"
-                        >Completed</span
-                      >
-                    </td>
-                    <td>110/150</td>
-                  </tr>
-                  <tr>
-                    <td>September 21, 2026</td>
-                    <td>🧀 Cheese Slices</td>
                     <td><span class="sm-badge sm-badge--out">OUT</span></td>
-                    <td class="sm-qty--minus">-20pcs</td>
+                    <td class="num"><span class="sm-qty sm-qty--minus">&minus;8 kg</span></td>
                     <td>
-                      <span class="sm-status sm-status--complete"
-                        >Completed</span
-                      >
+                      <span class="sm-level-qty">0 kg</span>
+                      <div class="sm-meter is-out" style="--fill: 0%" role="meter"
+                        aria-label="Stock level for Onions after this movement"
+                        aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"
+                        aria-valuetext="0 kg on hand, reorder at 10"></div>
+                      <span class="sm-subtext sm-level-note is-out">Out of stock</span>
                     </td>
-                    <td>90/150</td>
+                    <td><span class="sm-status sm-status--complete">Completed</span></td>
                   </tr>
-                  <tr>
-                    <td>September 22, 2026</td>
-                    <td>🥬 Lettuce</td>
+                  <tr data-date="2026-12-13" data-name="mustard" data-code="PRD-008" data-category="Condiments" data-type="out">
+                    <td class="sm-date">Dec 13, 2026</td>
+                    <td>
+                      <span class="sm-product">Mustard</span>
+                      <span class="sm-subtext">PRD-008</span>
+                    </td>
+                    <td><span class="sm-badge sm-badge--out">OUT</span></td>
+                    <td class="num"><span class="sm-qty sm-qty--minus">&minus;4 bottles</span></td>
+                    <td>
+                      <span class="sm-level-qty">0 bottles</span>
+                      <div class="sm-meter is-out" style="--fill: 0%" role="meter"
+                        aria-label="Stock level for Mustard after this movement"
+                        aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"
+                        aria-valuetext="0 bottles on hand, reorder at 6"></div>
+                      <span class="sm-subtext sm-level-note is-out">Out of stock</span>
+                    </td>
+                    <td><span class="sm-status sm-status--complete">Completed</span></td>
+                  </tr>
+                  <tr data-date="2026-12-12" data-name="tomato" data-code="PRD-004" data-category="Vegetables" data-type="out">
+                    <td class="sm-date">Dec 12, 2026</td>
+                    <td>
+                      <span class="sm-product">Tomato</span>
+                      <span class="sm-subtext">PRD-004</span>
+                    </td>
+                    <td><span class="sm-badge sm-badge--out">OUT</span></td>
+                    <td class="num"><span class="sm-qty sm-qty--minus">&minus;14 kg</span></td>
+                    <td>
+                      <span class="sm-level-qty">10 kg</span>
+                      <div class="sm-meter is-low" style="--fill: 33%" role="meter"
+                        aria-label="Stock level for Tomato after this movement"
+                        aria-valuemin="0" aria-valuemax="30" aria-valuenow="10"
+                        aria-valuetext="10 kg on hand, reorder at 15"></div>
+                      <span class="sm-subtext sm-level-note is-low">Low stock &middot; reorder at 15 kg</span>
+                    </td>
+                    <td><span class="sm-status sm-status--complete">Completed</span></td>
+                  </tr>
+                  <tr data-date="2026-12-12" data-name="pickle" data-code="PRD-006" data-category="Vegetables" data-type="adjustment">
+                    <td class="sm-date">Dec 12, 2026</td>
+                    <td>
+                      <span class="sm-product">Pickle</span>
+                      <span class="sm-subtext">PRD-006</span>
+                    </td>
+                    <td><span class="sm-badge sm-badge--adjustment">ADJUSTMENT</span></td>
+                    <td class="num"><span class="sm-qty sm-qty--minus">&minus;5 jars</span></td>
+                    <td>
+                      <span class="sm-level-qty">30 jars</span>
+                      <div class="sm-meter is-low" style="--fill: 50%" role="meter"
+                        aria-label="Stock level for Pickle after this movement"
+                        aria-valuemin="0" aria-valuemax="60" aria-valuenow="30"
+                        aria-valuetext="30 jars on hand, reorder at 30"></div>
+                      <span class="sm-subtext sm-level-note is-low">Low stock &middot; reorder at 30 jars</span>
+                    </td>
+                    <td><span class="sm-status sm-status--complete">Completed</span></td>
+                  </tr>
+                  <tr data-date="2026-12-11" data-name="burger patty" data-code="PRD-001" data-category="Meat" data-type="in">
+                    <td class="sm-date">Dec 11, 2026</td>
+                    <td>
+                      <span class="sm-product">Burger Patty</span>
+                      <span class="sm-subtext">PRD-001</span>
+                    </td>
                     <td><span class="sm-badge sm-badge--in">IN</span></td>
-                    <td class="sm-qty--plus">+30pcs</td>
+                    <td class="num"><span class="sm-qty sm-qty--plus">+40 pcs</span></td>
                     <td>
-                      <span class="sm-status sm-status--complete"
-                        >Completed</span
-                      >
+                      <span class="sm-level-qty">70 pcs</span>
+                      <div class="sm-meter" style="--fill: 100%" role="meter"
+                        aria-label="Stock level for Burger Patty after this movement"
+                        aria-valuemin="0" aria-valuemax="60" aria-valuenow="60"
+                        aria-valuetext="70 pcs on hand, reorder at 30"></div>
+                      <span class="sm-subtext sm-level-note">Reorder at 30 pcs</span>
                     </td>
-                    <td>80/100</td>
+                    <td><span class="sm-status sm-status--complete">Completed</span></td>
                   </tr>
-                  <tr>
-                    <td>September 23, 2026</td>
-                    <td>🍟 Fries</td>
+                  <tr data-date="2026-12-11" data-name="ketchup" data-code="PRD-007" data-category="Condiments" data-type="out">
+                    <td class="sm-date">Dec 11, 2026</td>
+                    <td>
+                      <span class="sm-product">Ketchup</span>
+                      <span class="sm-subtext">PRD-007</span>
+                    </td>
                     <td><span class="sm-badge sm-badge--out">OUT</span></td>
-                    <td class="sm-qty--minus">-20pcs</td>
+                    <td class="num"><span class="sm-qty sm-qty--minus">&minus;6 bottles</span></td>
                     <td>
-                      <span class="sm-status sm-status--complete"
-                        >Completed</span
-                      >
+                      <span class="sm-level-qty">24 bottles</span>
+                      <div class="sm-meter" style="--fill: 100%" role="meter"
+                        aria-label="Stock level for Ketchup after this movement"
+                        aria-valuemin="0" aria-valuemax="20" aria-valuenow="20"
+                        aria-valuetext="24 bottles on hand, reorder at 10"></div>
+                      <span class="sm-subtext sm-level-note">Reorder at 10 bottles</span>
                     </td>
-                    <td>50/100</td>
+                    <td><span class="sm-status sm-status--complete">Completed</span></td>
                   </tr>
-                  <tr>
-                    <td>September 24, 2026</td>
-                    <td>🧴 Cooking Oil</td>
+                  <tr data-date="2026-12-10" data-name="burger buns" data-code="PRD-002" data-category="Bread" data-type="out">
+                    <td class="sm-date">Dec 10, 2026</td>
                     <td>
-                      <span class="sm-badge sm-badge--low">LOW STOCK</span>
+                      <span class="sm-product">Burger Buns</span>
+                      <span class="sm-subtext">PRD-002</span>
                     </td>
-                    <td class="sm-qty--danger">-50 Liter</td>
-                    <td>
-                      <span class="sm-status sm-status--bad">Completed</span>
-                    </td>
-                    <td>8/40</td>
-                  </tr>
-                  <tr>
-                    <td>September 25, 2026</td>
-                    <td>🥤 Drinks</td>
                     <td><span class="sm-badge sm-badge--out">OUT</span></td>
-                    <td class="sm-qty--minus">-20pcs</td>
+                    <td class="num"><span class="sm-qty sm-qty--minus">&minus;25 pcs</span></td>
                     <td>
-                      <span class="sm-status sm-status--complete"
-                        >Completed</span
-                      >
+                      <span class="sm-level-qty">30 pcs</span>
+                      <div class="sm-meter" style="--fill: 75%" role="meter"
+                        aria-label="Stock level for Burger Buns after this movement"
+                        aria-valuemin="0" aria-valuemax="40" aria-valuenow="30"
+                        aria-valuetext="30 pcs on hand, reorder at 20"></div>
+                      <span class="sm-subtext sm-level-note">Reorder at 20 pcs</span>
                     </td>
-                    <td>60/100</td>
+                    <td><span class="sm-status sm-status--complete">Completed</span></td>
                   </tr>
-                </tbody>
-              </table>
-            </div>
+                  <tr data-date="2026-12-10" data-name="lettuce" data-code="PRD-003" data-category="Vegetables" data-type="in">
+                    <td class="sm-date">Dec 10, 2026</td>
+                    <td>
+                      <span class="sm-product">Lettuce</span>
+                      <span class="sm-subtext">PRD-003</span>
+                    </td>
+                    <td><span class="sm-badge sm-badge--in">IN</span></td>
+                    <td class="num"><span class="sm-qty sm-qty--plus">+20 bundles</span></td>
+                    <td>
+                      <span class="sm-level-qty">40 bundles</span>
+                      <div class="sm-meter" style="--fill: 100%" role="meter"
+                        aria-label="Stock level for Lettuce after this movement"
+                        aria-valuemin="0" aria-valuemax="30" aria-valuenow="30"
+                        aria-valuetext="40 bundles on hand, reorder at 15"></div>
+                      <span class="sm-subtext sm-level-note">Reorder at 15 bundles</span>
+                    </td>
+                    <td><span class="sm-status sm-status--complete">Completed</span></td>
+                  </tr>
+                  <tr data-date="2026-12-09" data-name="burger buns" data-code="PRD-002" data-category="Bread" data-type="in">
+                    <td class="sm-date">Dec 9, 2026</td>
+                    <td>
+                      <span class="sm-product">Burger Buns</span>
+                      <span class="sm-subtext">PRD-002</span>
+                    </td>
+                    <td><span class="sm-badge sm-badge--in">IN</span></td>
+                    <td class="num"><span class="sm-qty sm-qty--plus">+50 pcs</span></td>
+                    <td>
+                      <span class="sm-level-qty">55 pcs</span>
+                      <div class="sm-meter" style="--fill: 100%" role="meter"
+                        aria-label="Stock level for Burger Buns after this movement"
+                        aria-valuemin="0" aria-valuemax="40" aria-valuenow="40"
+                        aria-valuetext="55 pcs on hand, reorder at 20"></div>
+                      <span class="sm-subtext sm-level-note">Reorder at 20 pcs</span>
+                    </td>
+                    <td><span class="sm-status sm-status--complete">Completed</span></td>
+                  </tr>
+                <tr class="sm-empty" id="sm-empty" hidden>
+                  <td colspan="6">No movements match your search or filters.</td>
+                </tr>
+              </tbody>
+            </table>
           </section>
         </main>
       </div>
     </div>
 
-    <!-- <script src="../js/app.js"></script> -->
+    <script>
+      /* Sidebar active state */
+      (function () {
+        const currentFile = (
+          window.location.pathname.split("/").pop() || "dashboard.html"
+        ).toLowerCase();
+        document.querySelectorAll(".sidebar-nav .nav-link").forEach((link) => {
+          const href = link.getAttribute("href") || "";
+          const targetFile = href.split("?")[0].split("/").pop().toLowerCase();
+          link.classList.toggle("active", targetFile === currentFile);
+        });
+      })();
+
+      /* Search, filter and sort */
+      (function () {
+        const table = document.getElementById("sm-table");
+        const tbody = table.tBodies[0];
+        const rows = Array.from(tbody.querySelectorAll("tr[data-code]"));
+        const empty = document.getElementById("sm-empty");
+        const count = document.getElementById("sm-count");
+        const search = document.getElementById("sm-search");
+        const category = document.getElementById("sm-category");
+        const type = document.getElementById("sm-type");
+        const cards = document.querySelectorAll(".sm-card--filter");
+        const sortHeaders = table.querySelectorAll("th[aria-sort]");
+        let sort = { key: "date", dir: "descending" };
+
+        /* Inventory's "History" link arrives as ?product=PRD-001 */
+        const product = new URLSearchParams(window.location.search).get("product");
+        if (product) search.value = product;
+
+        function apply() {
+          const q = search.value.trim().toLowerCase();
+          let shown = 0;
+          rows.forEach((row) => {
+            const match =
+              (!q || row.dataset.name.includes(q) || row.dataset.code.toLowerCase().includes(q)) &&
+              (!category.value || row.dataset.category === category.value) &&
+              (!type.value || row.dataset.type === type.value);
+            row.hidden = !match;
+            if (match) shown++;
+          });
+          empty.hidden = shown !== 0;
+          count.textContent = `Showing ${shown} of ${rows.length} movements`;
+          cards.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.filter === type.value)));
+        }
+
+        function applySort() {
+          const factor = sort.dir === "ascending" ? 1 : -1;
+          rows.sort((a, b) => a.dataset[sort.key].localeCompare(b.dataset[sort.key]) * factor);
+          rows.forEach((r) => tbody.insertBefore(r, empty));
+          sortHeaders.forEach((th) => {
+            const btn = th.querySelector("[data-sort]");
+            th.setAttribute("aria-sort", btn && btn.dataset.sort === sort.key ? sort.dir : "none");
+          });
+        }
+
+        search.addEventListener("input", apply);
+        category.addEventListener("change", apply);
+        type.addEventListener("change", apply);
+
+        cards.forEach((c) =>
+          c.addEventListener("click", () => {
+            type.value = type.value === c.dataset.filter ? "" : c.dataset.filter;
+            apply();
+          })
+        );
+
+        table.querySelectorAll("[data-sort]").forEach((btn) =>
+          btn.addEventListener("click", () => {
+            const key = btn.dataset.sort;
+            sort = { key, dir: sort.key === key && sort.dir === "ascending" ? "descending" : "ascending" };
+            applySort();
+          })
+        );
+
+        applySort();
+        apply();
+      })();
+
+    </script>
   </body>
 </html>
