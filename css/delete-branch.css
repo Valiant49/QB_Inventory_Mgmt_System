@@ -1,0 +1,158 @@
+/* ==========================================================================
+   REMOVE BRANCH PAGE (scoped to .delete-branch-page)
+   ========================================================================== */
+
+.delete-branch-page {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    color: var(--text-dark);
+}
+
+.delete-branch-page .delete-branch-card {
+    width: 100%;
+    max-width: 480px;
+    margin-top: 24px;
+    padding: 32px;
+    text-align: center;
+    background: var(--bg-surface);
+    border: 1px solid var(--bg-border);
+    border-radius: 10px;
+    box-shadow: var(--shadow-md);
+}
+
+.delete-branch-page .delete-branch-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 16px;
+    font-size: var(--text-xl);
+    font-weight: var(--font-black);
+    color: var(--color-error);
+    background: rgb(165 23 23 / 0.1);
+    border-radius: 50%;
+}
+
+.delete-branch-page h2 {
+    font-size: var(--text-xl);
+    font-weight: var(--font-black);
+}
+
+.delete-branch-page .delete-branch-message {
+    margin: 8px 0 20px;
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    color: #5f5a55;
+}
+
+.delete-branch-page .delete-branch-notice {
+    margin: -8px 0 16px;
+    padding: 10px 14px;
+    font-size: var(--text-sm);
+    color: #7a6200;
+    background: rgb(197 162 21 / 0.2);
+    border-radius: 8px;
+}
+
+/* ---------- Summary of the branch being removed ---------- */
+.delete-branch-page .delete-branch-summary {
+    margin-bottom: 24px;
+    padding: 4px 16px;
+    text-align: left;
+    background: var(--bg-canvas);
+    border: 1px solid var(--bg-border);
+    border-radius: 8px;
+}
+
+.delete-branch-page .delete-branch-summary > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    font-size: var(--text-sm);
+}
+
+.delete-branch-page .delete-branch-summary > div + div {
+    border-top: 1px solid var(--bg-border);
+}
+
+.delete-branch-page dt { color: #5f5a55; }
+.delete-branch-page dd { font-weight: var(--font-bold); text-align: right; }
+
+/* status chip (same as the Branches list) */
+.delete-branch-page .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: var(--text-xs);
+    font-weight: var(--font-bold);
+    white-space: nowrap;
+}
+
+.delete-branch-page .status span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+.delete-branch-page .status--active   { background: rgb(21 100 21 / 0.12);  color: var(--color-success); }
+.delete-branch-page .status--inactive { background: rgb(95 90 85 / 0.12);   color: #5f5a55; }
+.delete-branch-page .status--repair   { background: rgb(197 162 21 / 0.2);  color: #7a6200; }
+
+/* ---------- Buttons ---------- */
+.delete-branch-page .delete-branch-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.delete-branch-page .delete-cancel-btn,
+.delete-branch-page .confirm-delete-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 43px;
+    min-width: 130px;
+    padding: 0 22px;
+    font-family: var(--font-primary);
+    font-size: var(--text-sm);
+    font-weight: var(--font-bold);
+    text-decoration: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.delete-branch-page .delete-cancel-btn {
+    color: var(--bg-brand);
+    background: var(--bg-surface);
+    border: 1px solid var(--bg-brand);
+}
+
+.delete-branch-page .delete-cancel-btn:hover { background: var(--bg-canvas); }
+
+/* destructive action uses the error colour so it reads differently from Save */
+.delete-branch-page .confirm-delete-btn {
+    color: var(--text-light);
+    background: var(--color-error);
+    border: 1px solid var(--color-error);
+}
+
+.delete-branch-page .confirm-delete-btn:hover { filter: brightness(0.9); }
+
+.delete-branch-page :is(a, button):focus-visible {
+    outline: 3px solid var(--bg-brand-accent);
+    outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+    .delete-branch-page.main-content { padding: 15px; }
+    .delete-branch-page .delete-branch-card { padding: 24px 16px; }
+    .delete-branch-page .delete-branch-actions { flex-direction: column-reverse; }
+    .delete-branch-page .delete-cancel-btn,
+    .delete-branch-page .confirm-delete-btn { width: 100%; }
+}

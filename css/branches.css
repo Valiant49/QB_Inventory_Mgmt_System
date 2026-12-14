@@ -162,8 +162,8 @@
 
 .branches-page .branches-table th:last-child,
 .branches-page .branches-table td:last-child {
-    width: 110px;
-    text-align: center;
+    width: 160px;
+    text-align: left;
 }
 
 .branches-page .branches-table tbody tr:hover {
@@ -171,138 +171,90 @@
 }
 
 
-/* STATUS INDICATORS */
+/* STATUS INDICATORS (same pill shape as Inventory / Catalog) */
 
 .branches-page .status {
-    min-width: 84px;
-    height: 24px;
-    border-radius: 20px;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
     gap: 6px;
-    padding: 0 10px;
-    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: var(--text-xs, 12px);
     font-weight: var(--font-bold, 700);
+    white-space: nowrap;
 }
 
 .branches-page .status span {
-    width: 6px;
-    height: 6px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
+    background-color: currentColor;
 }
 
 .branches-page .status--active {
-    background-color: #e7f4e9;
+    background-color: rgb(21 100 21 / 0.12);
     color: var(--color-success, #156415);
 }
 
-.branches-page .status--active span {
-    background-color: var(--color-success, #156415);
-}
-
+/* Inactive is neutral (red is reserved for errors / out of stock) */
 .branches-page .status--inactive {
-    background-color: #fbe7e7;
-    color: var(--color-error, #a51717);
+    background-color: rgb(95 90 85 / 0.12);
+    color: #5f5a55;
 }
 
-.branches-page .status--inactive span {
-    background-color: var(--color-error, #a51717);
-}
-
+/* Darker text than --color-warning so it stays readable on the tint */
 .branches-page .status--repair {
-    background-color: #fdf5d6;
-    color: #967700;
-}
-
-.branches-page .status--repair span {
-    background-color: var(--color-warning, #c5a215);
+    background-color: rgb(197 162 21 / 0.2);
+    color: #7a6200;
 }
 
 
-/* ACTION MENU & DROPDOWN */
+/* ROW ACTIONS (inline, same as Catalog) */
 
-.branches-page .action-menu {
-    position: relative;
-    display: inline-flex;
-    justify-content: center;
+.branches-page .branch-actions {
+    display: flex;
     align-items: center;
+    gap: 12px;
 }
 
-.branches-page .action-menu summary {
-    list-style: none;
-}
-
-.branches-page .action-menu summary::-webkit-details-marker {
-    display: none;
-}
-
-.branches-page .action-button {
-    width: 30px;
-    height: 24px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border: none;
-    border-radius: 5px;
+.branches-page .branch-edit-btn {
+    padding: 6px 14px;
+    border-radius: 8px;
     background-color: var(--bg-brand, #640d14);
     color: var(--text-light, #fff);
-    font-size: 11px;
+    font-size: var(--text-sm, 14px);
     font-weight: var(--font-bold, 700);
-    letter-spacing: 1px;
-    cursor: pointer;
+    text-decoration: none;
 }
 
-.branches-page .action-button:hover {
+.branches-page .branch-edit-btn:hover {
     background-color: var(--bg-brand-alt, #800e13);
 }
 
-.branches-page .action-menu__dropdown {
-    position: absolute;
-    top: 28px;
-    right: 0;
-    width: 120px;
-    background-color: var(--bg-surface, #fff);
-    border: 1px solid var(--bg-border, #e2e8f0);
-    border-radius: 7px;
-    box-shadow: var(--shadow-lg);
-    z-index: 100;
-    padding: 4px 0;
-}
-
-.branches-page .action-menu__item {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 12px;
-    background: var(--bg-surface, #fff);
-    border: none;
+.branches-page .branch-remove-link {
+    color: var(--color-error, #a51717);
+    font-size: var(--text-sm, 14px);
+    font-weight: var(--font-bold, 700);
     text-decoration: none;
-    color: var(--text-dark, #222);
-    font-size: 12px;
-    text-align: left;
-    cursor: pointer;
 }
 
-.branches-page .action-menu__item:hover {
-    background-color: #f5eeee;
+.branches-page .branch-remove-link:hover {
+    text-decoration: underline;
 }
 
-.branches-page .action-menu__item span {
-    width: 14px;
-    text-align: center;
+.branches-page :is(a, button, input, select):focus-visible {
+    outline: 3px solid var(--bg-brand-accent, #bc8034);
+    outline-offset: 2px;
 }
 
 
-/* ADD & EDIT BRANCH MODALS */
+/* ADD BRANCH MODAL (Edit and Remove now live on their own pages) */
 
 .branches-page .modal-toggle {
     display: none;
 }
 
-.branches-page .modal-overlay,
-.branches-page #editBranchModal {
+.branches-page .modal-overlay {
     display: none;
     position: fixed;
     inset: 0;
@@ -313,8 +265,7 @@
     padding: 16px;
 }
 
-.branches-page .modal-toggle:checked ~ .modal-overlay,
-.branches-page #editBranchModal:target {
+.branches-page .modal-toggle:checked ~ .modal-overlay {
     display: flex;
 }
 
@@ -424,103 +375,6 @@
 }
 
 .branches-page .modal-button--save:hover {
-    background: var(--bg-brand-alt, #800e13);
-}
-
-
-/* REMOVE BRANCH MODAL */
-
-.branches-page .remove-modal-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.45);
-    justify-content: center;
-    align-items: center;
-    z-index: 2000;
-    padding: 16px;
-}
-
-.branches-page .remove-modal-overlay:target {
-    display: flex;
-}
-
-.branches-page .remove-modal {
-    width: 100%;
-    max-width: 280px;
-    background: var(--bg-surface, #fff);
-    border-radius: 8px;
-    box-shadow: var(--shadow-xl);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 20px 18px;
-    gap: 14px;
-}
-
-.branches-page .remove-modal__icon {
-    width: 0;
-    height: 0;
-    border-left: 20px solid transparent;
-    border-right: 20px solid transparent;
-    border-bottom: 36px solid var(--color-error, #a51717);
-    position: relative;
-}
-
-.branches-page .remove-modal__icon span {
-    position: absolute;
-    top: 10px;
-    left: -3px;
-    color: var(--text-light, #fff);
-    font-size: 18px;
-    font-weight: var(--font-bold, 700);
-}
-
-.branches-page .remove-modal__message {
-    font-size: 12px;
-    color: var(--text-dark, #222);
-    text-align: center;
-    line-height: 1.5;
-}
-
-.branches-page .remove-modal__footer {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    width: 100%;
-}
-
-.branches-page .remove-button {
-    min-width: 76px;
-    height: 30px;
-    padding: 0 12px;
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 5px;
-    font-size: 12px;
-    font-weight: var(--font-bold, 700);
-    cursor: pointer;
-    text-decoration: none;
-}
-
-.branches-page .remove-button--cancel {
-    background: var(--bg-surface, #fff);
-    color: var(--bg-brand, #640d14);
-    border: 1px solid var(--bg-brand, #640d14);
-}
-
-.branches-page .remove-button--confirm {
-    background: var(--bg-brand, #640d14);
-    color: var(--text-light, #fff);
-    border: 1px solid var(--bg-brand, #640d14);
-}
-
-.branches-page .remove-button--cancel:hover {
-    background: #f8eeee;
-}
-
-.branches-page .remove-button--confirm:hover {
     background: var(--bg-brand-alt, #800e13);
 }
 
