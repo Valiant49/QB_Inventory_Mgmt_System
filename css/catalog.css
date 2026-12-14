@@ -34,7 +34,7 @@
     align-items: center;
     font-size: 15px;
     font-weight: 600;
-    margin-bottom: 15px;
+    /* margin-bottom: 15px; */
 }
 
 .catalog-page .summary-icon {
@@ -73,6 +73,11 @@
 
 .catalog-page .red-text {
     color: var(--color-error) !important;
+}
+
+.KPI-value {
+    font-size: var(--text-xl);
+    font-weight: var(--font-black);
 }
 
 
