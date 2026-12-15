@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Remove Supplier | Queen's Burger</title>
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- Shared Global Variables & App Shell CSS -->
+    <link rel="stylesheet" href="../../css/global.css" />
+    <link rel="stylesheet" href="../../css/app.css" />
+
+    <!-- Page-Specific Scoped CSS -->
+    <link rel="stylesheet" href="../../css/delete-supplier.css" />
+  </head>
+
+  <body>
+    <div class="app-layout">
+      <!-- Sidebar (Approved App Shell) -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <h2>Inventory System</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="../dashboard.html" class="nav-link">
+            <img
+              src="../../images/nav-icons/home.svg"
+              alt="home-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Dashboard</span>
+          </a>
+
+          <a href="../catalog/catalog.html" class="nav-link">
+            <img
+              src="../../images/nav-icons/catalog.svg"
+              alt="catalog-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Catalog</span>
+          </a>
+
+          <a href="../inventory.html" class="nav-link">
+            <img
+              src="../../images/nav-icons/inventory.svg"
+              alt="inventory-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Inventory</span>
+          </a>
+
+          <a href="../stock-movement.html" class="nav-link">
+            <img
+              src="../../images/nav-icons/stock.svg"
+              alt="stocks-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Stock Management</span>
+          </a>
+
+          <a href="../branches/branches.html" class="nav-link">
+            <img
+              src="../../images/nav-icons/warehouse.svg"
+              alt="branches-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Branches</span>
+          </a>
+
+          <a href="../reports.html" class="nav-link" style="display: none">
+            <img
+              src="../../images/nav-icons/reports.svg"
+              alt="reports-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Reports</span>
+          </a>
+
+          <a href="suppliers.html" class="nav-link active">
+            <img
+              src="../../images/nav-icons/suppliers.svg"
+              alt="suppliers-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Suppliers</span>
+          </a>
+
+          <a href="../settings.html" class="nav-link">
+            <img
+              src="../../images/nav-icons/settings.svg"
+              alt="settings-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Settings</span>
+          </a>
+
+          <a href="../../index.html" class="nav-link">
+            <img
+              src="../../images/nav-icons/logout.svg"
+              alt="logout-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Logout</span>
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Main Area -->
+      <div class="main-wrapper">
+        <!-- Header (Approved App Shell) -->
+        <header class="header">
+          <h3>Suppliers</h3>
+
+          <div class="header-user">
+            <a href="#" aria-label="Notifications">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                height="24px"
+                width="24px"
+                fill="#000000"
+              >
+                <path
+                  d="M4,19V17H6V10Q6,7.93 7.25,6.31T10.5,4.2V3.5q0-0.63 0.44-1.06T12,2t1.06,0.44T13.5,3.5V4.2q2,0.5 3.25,2.11T18,10v7h2v2H4Zm8-7.5ZM12,22q-0.82,0-1.41-0.59T10,20h4q0,0.82-0.59,1.41T12,22ZM8,17h8V10q0-1.65-1.17-2.82T12,6T9.18,7.18T8,10v7Z"
+                />
+              </svg>
+            </a>
+          </div>
+        </header>
+
+        <!-- REMOVE CONFIRMATION -->
+        <main class="main-content delete-supplier-page">
+          <section class="delete-supplier-card" aria-labelledby="delete-title">
+            <div class="delete-supplier-icon" aria-hidden="true">!</div>
+
+            <h2 id="delete-title">Remove this supplier?</h2>
+            <p class="delete-supplier-message">
+              You are about to remove the following supplier. This action
+              cannot be undone.
+            </p>
+            <p class="delete-supplier-notice" id="delete-notice" role="alert" hidden>
+              We couldn't find that supplier, so the first supplier is shown.
+            </p>
+
+            <dl class="delete-supplier-summary">
+              <div><dt>Supplier</dt><dd id="del-name"></dd></div>
+              <div><dt>Supply Type</dt><dd id="del-type"></dd></div>
+              <div><dt>Location</dt><dd id="del-location"></dd></div>
+              <div><dt>Contact Person</dt><dd id="del-contact"></dd></div>
+              <div><dt>Status</dt><dd id="del-status"></dd></div>
+            </dl>
+
+            <form class="delete-supplier-actions" id="delete-supplier-form">
+              <input type="hidden" name="supplier" id="del-code" />
+              <a href="suppliers.html" class="delete-cancel-btn">Cancel</a>
+              <!-- Wire this button to the backend delete request -->
+              <button type="submit" class="confirm-delete-btn">Remove Supplier</button>
+            </form>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="../../js/suppliers-data.js"></script>
+    <script>
+      const requested = new URLSearchParams(window.location.search).get("supplier");
+      const found = SUPPLIERS.find((s) => s.code === requested);
+      const supplier = found || SUPPLIERS[0];
+      const STATUS_CLASS = { "Active": "active", "Inactive": "inactive", "On Hold": "hold" };
+
+      document.getElementById("del-code").value = supplier.code;
+      document.getElementById("del-name").textContent = `${supplier.name} (${supplier.code})`;
+      document.getElementById("del-type").textContent = supplier.type;
+      document.getElementById("del-location").textContent = `${supplier.city}, ${supplier.province}`;
+      document.getElementById("del-contact").textContent = supplier.contact;
+
+      const chip = document.createElement("span");
+      chip.className = `status status--${STATUS_CLASS[supplier.status]}`;
+      chip.textContent = supplier.status;
+      document.getElementById("del-status").append(chip);
+
+      document.title = `Remove ${supplier.name} | Queen's Burger`;
+      if (requested && !found) document.getElementById("delete-notice").hidden = false;
+    </script>
+  </body>
+</html>

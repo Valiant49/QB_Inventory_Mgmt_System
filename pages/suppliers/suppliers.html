@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Suppliers | Queen's Burger</title>
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- Shared Global Variables & App Shell CSS -->
+    <link rel="stylesheet" href="../../css/global.css" />
+    <link rel="stylesheet" href="../../css/app.css" />
+
+    <!-- Page-Specific Scoped CSS -->
+    <link rel="stylesheet" href="../../css/suppliers.css" />
+
+    <!-- Suppliers Page Script -->
+    <script src="../../js/suppliers.js" defer></script>
+  </head>
+
+  <body>
+    <div class="app-layout">
+      <!-- Sidebar (Approved App Shell) -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <h2>Inventory System</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="../dashboard.html" class="nav-link">
+            <img
+              src="../../images/nav-icons/home.svg"
+              alt="home-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Dashboard</span>
+          </a>
+
+          <a href="../catalog/catalog.html" class="nav-link">
+            <img
+              src="../../images/nav-icons/catalog.svg"
+              alt="catalog-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Catalog</span>
+          </a>
+
+          <a href="../inventory.html" class="nav-link">
+            <img
+              src="../../images/nav-icons/inventory.svg"
+              alt="inventory-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Inventory</span>
+          </a>
+
+          <a href="../stock-movement.html" class="nav-link">
+            <img
+              src="../../images/nav-icons/stock.svg"
+              alt="stocks-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Stock Management</span>
+          </a>
+
+          <a href="../branches/branches.html" class="nav-link">
+            <img
+              src="../../images/nav-icons/warehouse.svg"
+              alt="branches-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Branches</span>
+          </a>
+
+          <a href="../reports.html" class="nav-link" style="display: none">
+            <img
+              src="../../images/nav-icons/reports.svg"
+              alt="reports-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Reports</span>
+          </a>
+
+          <a href="suppliers.html" class="nav-link active">
+            <img
+              src="../../images/nav-icons/suppliers.svg"
+              alt="suppliers-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Suppliers</span>
+          </a>
+
+          <a href="../settings.html" class="nav-link">
+            <img
+              src="../../images/nav-icons/settings.svg"
+              alt="settings-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Settings</span>
+          </a>
+
+          <a href="../../index.html" class="nav-link">
+            <img
+              src="../../images/nav-icons/logout.svg"
+              alt="logout-icon"
+              width="24px"
+              height="24px"
+            />
+            <span>Logout</span>
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Main Area -->
+      <div class="main-wrapper">
+        <!-- Header (Approved App Shell) -->
+        <header class="header">
+          <h3>Suppliers</h3>
+
+          <div class="header-user">
+            <a href="#" aria-label="Notifications">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                height="24px"
+                width="24px"
+                fill="#000000"
+              >
+                <path
+                  d="M4,19V17H6V10Q6,7.93 7.25,6.31T10.5,4.2V3.5q0-0.63 0.44-1.06T12,2t1.06,0.44T13.5,3.5V4.2q2,0.5 3.25,2.11T18,10v7h2v2H4Zm8-7.5ZM12,22q-0.82,0-1.41-0.59T10,20h4q0,0.82-0.59,1.41T12,22ZM8,17h8V10q0-1.65-1.17-2.82T12,6T9.18,7.18T8,10v7Z"
+                />
+              </svg>
+            </a>
+          </div>
+        </header>
+
+        <!-- SUPPLIERS PAGE CONTENT -->
+        <main class="main-content suppliers-page">
+          <!-- TOOLBAR -->
+          <section class="suppliers__toolbar" aria-label="Search and filters">
+            <input
+              type="search"
+              id="suppliers-search"
+              class="suppliers__search"
+              placeholder="Search by name, code, email or contact..."
+              aria-label="Search suppliers"
+            />
+
+            <div class="suppliers__filters">
+              <select id="suppliers-type" class="suppliers__select" aria-label="Filter by supply type">
+                <option value="">All Supply Types</option>
+                <option>Meat</option>
+                <option>Bread</option>
+                <option>Vegetables</option>
+                <option>Condiments</option>
+                <option>Dairy</option>
+              </select>
+
+              <select id="suppliers-status" class="suppliers__select" aria-label="Filter by status">
+                <option value="">All Status</option>
+                <option>Active</option>
+                <option>Inactive</option>
+                <option>On Hold</option>
+              </select>
+
+              <button type="button" class="suppliers__add-btn" onclick="showForm()">
+                + Add Supplier
+              </button>
+            </div>
+          </section>
+
+          <p class="suppliers__count" id="suppliers-count" aria-live="polite">
+            Showing 7 of 7 suppliers
+          </p>
+
+          <!-- SUPPLIERS TABLE -->
+          <section class="suppliers__table-container">
+            <table class="suppliers__table" id="suppliers-table">
+              <thead>
+                <tr>
+                  <th scope="col" aria-sort="none"><button type="button" class="suppliers__sort" data-sort="name">Supplier Name</button></th>
+                  <th scope="col" aria-sort="none"><button type="button" class="suppliers__sort" data-sort="type">Supply Type</button></th>
+                  <th scope="col" aria-sort="none"><button type="button" class="suppliers__sort" data-sort="location">Location</button></th>
+                  <th scope="col" aria-sort="none"><button type="button" class="suppliers__sort" data-sort="email">Email</button></th>
+                  <th scope="col" aria-sort="none"><button type="button" class="suppliers__sort" data-sort="contact">Contact Person</button></th>
+                  <th scope="col">Contact Number</th>
+                  <th scope="col" aria-sort="none"><button type="button" class="suppliers__sort" data-sort="status">Status</button></th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr
+                  data-code="SUP-001"
+                  data-name="pattypro meats"
+                  data-type="Meat"
+                  data-location="makati city"
+                  data-email="inventory@pattypro.com"
+                  data-contact="iñigo borromeo"
+                  data-status="Active"
+                  data-search="pattypro meats sup-001 inventory@pattypro.com iñigo borromeo makati city"
+                >
+                  <td>
+                    <span class="suppliers__name">PattyPro Meats</span>
+                    <span class="suppliers__subtext">SUP-001</span>
+                  </td>
+                  <td>Meat</td>
+                  <td>Makati City</td>
+                  <td>inventory@pattypro.com</td>
+                  <td>Iñigo Borromeo</td>
+                  <td>0949 586 7652</td>
+                  <td><span class="supplier-status active">Active</span></td>
+                  <td>
+                    <div class="suppliers__actions">
+                      <a class="suppliers__edit-btn" href="edit-supplier.html?supplier=SUP-001" aria-label="Edit PattyPro Meats">Edit</a>
+                      <a class="suppliers__remove-link" href="delete-supplier.html?supplier=SUP-001" aria-label="Remove PattyPro Meats">Remove</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr
+                  data-code="SUP-002"
+                  data-name="golden bun co."
+                  data-type="Bread"
+                  data-location="pasig city"
+                  data-email="procurement@goldenbun.com"
+                  data-contact="luisita valladares"
+                  data-status="Active"
+                  data-search="golden bun co. sup-002 procurement@goldenbun.com luisita valladares pasig city"
+                >
+                  <td>
+                    <span class="suppliers__name">Golden Bun Co.</span>
+                    <span class="suppliers__subtext">SUP-002</span>
+                  </td>
+                  <td>Bread</td>
+                  <td>Pasig City</td>
+                  <td>procurement@goldenbun.com</td>
+                  <td>Luisita Valladares</td>
+                  <td>0936 201 0562</td>
+                  <td><span class="supplier-status active">Active</span></td>
+                  <td>
+                    <div class="suppliers__actions">
+                      <a class="suppliers__edit-btn" href="edit-supplier.html?supplier=SUP-002" aria-label="Edit Golden Bun Co.">Edit</a>
+                      <a class="suppliers__remove-link" href="delete-supplier.html?supplier=SUP-002" aria-label="Remove Golden Bun Co.">Remove</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr
+                  data-code="SUP-003"
+                  data-name="freshleaf foods"
+                  data-type="Vegetables"
+                  data-location="taguig city"
+                  data-email="resources@freshleaf.com"
+                  data-contact="philomena cruz"
+                  data-status="Active"
+                  data-search="freshleaf foods sup-003 resources@freshleaf.com philomena cruz taguig city"
+                >
+                  <td>
+                    <span class="suppliers__name">Freshleaf Foods</span>
+                    <span class="suppliers__subtext">SUP-003</span>
+                  </td>
+                  <td>Vegetables</td>
+                  <td>Taguig City</td>
+                  <td>resources@freshleaf.com</td>
+                  <td>Philomena Cruz</td>
+                  <td>0945 136 4953</td>
+                  <td><span class="supplier-status active">Active</span></td>
+                  <td>
+                    <div class="suppliers__actions">
+                      <a class="suppliers__edit-btn" href="edit-supplier.html?supplier=SUP-003" aria-label="Edit Freshleaf Foods">Edit</a>
+                      <a class="suppliers__remove-link" href="delete-supplier.html?supplier=SUP-003" aria-label="Remove Freshleaf Foods">Remove</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr
+                  data-code="SUP-004"
+                  data-name="melt dairy co."
+                  data-type="Dairy"
+                  data-location="quezon city"
+                  data-email="procure@meltdairy.com"
+                  data-contact="reese madrid"
+                  data-status="Inactive"
+                  data-search="melt dairy co. sup-004 procure@meltdairy.com reese madrid quezon city"
+                >
+                  <td>
+                    <span class="suppliers__name">Melt Dairy Co.</span>
+                    <span class="suppliers__subtext">SUP-004</span>
+                  </td>
+                  <td>Dairy</td>
+                  <td>Quezon City</td>
+                  <td>procure@meltdairy.com</td>
+                  <td>Reese Madrid</td>
+                  <td>0945 240 9367</td>
+                  <td><span class="supplier-status inactive">Inactive</span></td>
+                  <td>
+                    <div class="suppliers__actions">
+                      <a class="suppliers__edit-btn" href="edit-supplier.html?supplier=SUP-004" aria-label="Edit Melt Dairy Co.">Edit</a>
+                      <a class="suppliers__remove-link" href="delete-supplier.html?supplier=SUP-004" aria-label="Remove Melt Dairy Co.">Remove</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr
+                  data-code="SUP-005"
+                  data-name="zesty sauce co."
+                  data-type="Condiments"
+                  data-location="angeles city"
+                  data-email="inventory@zestysauce.com"
+                  data-contact="solene clemente"
+                  data-status="Active"
+                  data-search="zesty sauce co. sup-005 inventory@zestysauce.com solene clemente angeles city"
+                >
+                  <td>
+                    <span class="suppliers__name">Zesty Sauce Co.</span>
+                    <span class="suppliers__subtext">SUP-005</span>
+                  </td>
+                  <td>Condiments</td>
+                  <td>Angeles City</td>
+                  <td>inventory@zestysauce.com</td>
+                  <td>Solene Clemente</td>
+                  <td>0961 949 6560</td>
+                  <td><span class="supplier-status active">Active</span></td>
+                  <td>
+                    <div class="suppliers__actions">
+                      <a class="suppliers__edit-btn" href="edit-supplier.html?supplier=SUP-005" aria-label="Edit Zesty Sauce Co.">Edit</a>
+                      <a class="suppliers__remove-link" href="delete-supplier.html?supplier=SUP-005" aria-label="Remove Zesty Sauce Co.">Remove</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr
+                  data-code="SUP-006"
+                  data-name="pattypro meat 2"
+                  data-type="Meat"
+                  data-location="calamba city"
+                  data-email="storage@pattypro2.com"
+                  data-contact="archie angeles"
+                  data-status="Active"
+                  data-search="pattypro meat 2 sup-006 storage@pattypro2.com archie angeles calamba city"
+                >
+                  <td>
+                    <span class="suppliers__name">PattyPro Meat 2</span>
+                    <span class="suppliers__subtext">SUP-006</span>
+                  </td>
+                  <td>Meat</td>
+                  <td>Calamba City</td>
+                  <td>storage@pattypro2.com</td>
+                  <td>Archie Angeles</td>
+                  <td>0927 253 2570</td>
+                  <td><span class="supplier-status active">Active</span></td>
+                  <td>
+                    <div class="suppliers__actions">
+                      <a class="suppliers__edit-btn" href="edit-supplier.html?supplier=SUP-006" aria-label="Edit PattyPro Meat 2">Edit</a>
+                      <a class="suppliers__remove-link" href="delete-supplier.html?supplier=SUP-006" aria-label="Remove PattyPro Meat 2">Remove</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr
+                  data-code="SUP-007"
+                  data-name="veggietales inc."
+                  data-type="Vegetables"
+                  data-location="batangas city"
+                  data-email="inventory@veggietale.com"
+                  data-contact="juan dela cruz"
+                  data-status="On Hold"
+                  data-search="veggietales inc. sup-007 inventory@veggietale.com juan dela cruz batangas city"
+                >
+                  <td>
+                    <span class="suppliers__name">VeggieTales Inc.</span>
+                    <span class="suppliers__subtext">SUP-007</span>
+                  </td>
+                  <td>Vegetables</td>
+                  <td>Batangas City</td>
+                  <td>inventory@veggietale.com</td>
+                  <td>Juan Dela Cruz</td>
+                  <td>0949 744 7135</td>
+                  <td><span class="supplier-status hold">On Hold</span></td>
+                  <td>
+                    <div class="suppliers__actions">
+                      <a class="suppliers__edit-btn" href="edit-supplier.html?supplier=SUP-007" aria-label="Edit VeggieTales Inc.">Edit</a>
+                      <a class="suppliers__remove-link" href="delete-supplier.html?supplier=SUP-007" aria-label="Remove VeggieTales Inc.">Remove</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="suppliers__empty" id="suppliers-empty" hidden>
+                  <td colspan="8">No suppliers match your search or filters.</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- ADD SUPPLIER MODAL -->
+          <dialog class="suppliers__modal" id="supplier-modal" aria-labelledby="supplier-modal-title">
+            <div class="suppliers__modal--inner">
+              <h2 class="suppliers__modal--title" id="supplier-modal-title">Add Supplier</h2>
+              <p class="suppliers__modal--hint">Fields marked with * are required.</p>
+
+              <form action="suppliers.html" method="get">
+                <!-- SUPPLIER IDENTIFICATION -->
+                <section class="suppliers__modal--section" aria-labelledby="add-sec-identification">
+                  <h3 class="suppliers__modal--subtitle" id="add-sec-identification">Supplier Identification</h3>
+                  <div class="suppliers__modal--grid">
+                <div class="suppliers__modal--group span-2">
+                  <label for="supplier-name" class="suppliers__modal--label">Supplier Name *</label>
+                  <input id="supplier-name" name="supplier-name" type="text" class="suppliers__modal--input" required />
+                </div>
+                <div class="suppliers__modal--group">
+                  <label for="supplier-code" class="suppliers__modal--label">Supplier Code *</label>
+                  <input id="supplier-code" name="supplier-code" type="text" class="suppliers__modal--input" required />
+                </div>
+                    <div class="suppliers__modal--group">
+                      <label for="supply-type" class="suppliers__modal--label">Supply Type *</label>
+                      <select id="supply-type" name="supply-type" class="suppliers__modal--dropdown" required>
+                        <option value="">Select type</option>
+                <option>Meat</option>
+                <option>Bread</option>
+                <option>Vegetables</option>
+                <option>Condiments</option>
+                <option>Dairy</option>
+                      </select>
+                    </div>
+                    <div class="suppliers__modal--group">
+                      <label for="supplier-status" class="suppliers__modal--label">Status</label>
+                      <select id="supplier-status" name="supplier-status" class="suppliers__modal--dropdown">
+                        <option>Active</option>
+                        <option>Inactive</option>
+                        <option>On Hold</option>
+                      </select>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- CONTACT PERSON -->
+                <section class="suppliers__modal--section" aria-labelledby="add-sec-contact">
+                  <h3 class="suppliers__modal--subtitle" id="add-sec-contact">Contact Person</h3>
+                  <div class="suppliers__modal--grid">
+                <div class="suppliers__modal--group span-2">
+                  <label for="contact-person" class="suppliers__modal--label">Contact Person *</label>
+                  <input id="contact-person" name="contact-person" type="text" class="suppliers__modal--input" required />
+                </div>
+                <div class="suppliers__modal--group">
+                  <label for="contact-email" class="suppliers__modal--label">Email Address *</label>
+                  <input id="contact-email" name="contact-email" type="email" class="suppliers__modal--input" required />
+                </div>
+                <div class="suppliers__modal--group">
+                  <label for="contact-number" class="suppliers__modal--label">Contact Number *</label>
+                  <input id="contact-number" name="contact-number" type="tel" class="suppliers__modal--input" required />
+                </div>
+                  </div>
+                </section>
+
+                <!-- SUPPLIER LOCATION -->
+                <section class="suppliers__modal--section" aria-labelledby="add-sec-location">
+                  <h3 class="suppliers__modal--subtitle" id="add-sec-location">Supplier Location</h3>
+                  <div class="suppliers__modal--grid">
+                <div class="suppliers__modal--group span-2">
+                  <label for="supplier-address" class="suppliers__modal--label">Address *</label>
+                  <input id="supplier-address" name="supplier-address" type="text" class="suppliers__modal--input" required />
+                </div>
+                <div class="suppliers__modal--group">
+                  <label for="supplier-city" class="suppliers__modal--label">City / Municipality *</label>
+                  <input id="supplier-city" name="supplier-city" type="text" class="suppliers__modal--input" required />
+                </div>
+                <div class="suppliers__modal--group">
+                  <label for="supplier-province" class="suppliers__modal--label">Province / Region *</label>
+                  <input id="supplier-province" name="supplier-province" type="text" class="suppliers__modal--input" required />
+                </div>
+                <div class="suppliers__modal--group">
+                  <label for="supplier-zip" class="suppliers__modal--label">Zip Code *</label>
+                  <input id="supplier-zip" name="supplier-zip" type="text" class="suppliers__modal--input" required inputmode="numeric" />
+                </div>
+                  </div>
+                </section>
+
+                <!-- NOTES -->
+                <section class="suppliers__modal--section" aria-labelledby="add-sec-notes">
+                  <h3 class="suppliers__modal--subtitle" id="add-sec-notes">Notes</h3>
+                  <div class="suppliers__modal--group">
+                    <label for="supplier-notes" class="suppliers__modal--label">Notes (optional)</label>
+                    <textarea id="supplier-notes" name="supplier-notes" class="suppliers__modal--textarea"></textarea>
+                  </div>
+                </section>
+
+                <div class="suppliers__modal--footer">
+                  <button type="button" class="suppliers__modal--cancel-btn" onclick="hideForm()">Cancel</button>
+                  <button type="submit" class="suppliers__modal--add-btn">Add Supplier</button>
+                </div>
+              </form>
+            </div>
+          </dialog>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
