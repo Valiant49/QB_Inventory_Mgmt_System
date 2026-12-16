@@ -1,3 +1,10 @@
+/* ==========================================================================
+   CATALOG PAGE (scoped to .catalog-page)
+   Purpose: manage the qualitative details of each product. Quantities live
+   on the Inventory page. Layout, controls and status pills intentionally
+   mirror inventory.css so both pages read as one system.
+   ========================================================================== */
+
 .catalog-page {
     --cat-muted: #5f5a55;
     --cat-success-bg: rgb(21 100 21 / 0.12);
@@ -189,6 +196,43 @@
 }
 
 .catalog-page .catalog-table td strong { font-weight: var(--font-bold); }
+
+/* product thumbnail (image comes from the Add / Edit Product upload;
+   falls back to the first letter until the file exists) */
+.catalog-page .product-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.catalog-page .product-thumb {
+    position: relative;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    overflow: hidden;
+    background: var(--bg-canvas);
+    border: 1px solid var(--bg-border);
+    border-radius: 8px;
+}
+
+.catalog-page .product-thumb__fallback {
+    font-size: var(--text-base);
+    font-weight: var(--font-black);
+    color: var(--bg-brand);
+}
+
+.catalog-page .product-thumb img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.catalog-page .catalog-table tbody tr[data-status="inactive"] .product-thumb { opacity: 0.6; }
 
 /* sortable headers */
 .catalog-page .catalog-sort {
